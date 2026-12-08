@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {segmentText,validateLabels,checkUrl,wavEncode,audioSignature,narrator} from "./core.mjs";
+const s=segmentText("Xin chào.\nĐây là truyện.");assert.equal(s.length,2);assert.equal(s[0].role,narrator);
+assert.equal(segmentText("a".repeat(900)).length,3);
+assert.equal(validateLabels([{id:"1",role:"An",emotion:"vui",strength:.5}],["1"]).get("1").role,"An");
+assert.throws(()=>validateLabels([{id:"2",role:"An",emotion:"vui",strength:.5}],["1"]));
+assert.throws(()=>validateLabels([{id:"1",role:"An",emotion:"vui",strength:2}],["1"]));
+assert.throws(()=>checkUrl("http://example.com"));assert.throws(()=>checkUrl("https://user:pass@example.com"));assert.equal(checkUrl("http://127.0.0.1:8002/synthesize").hostname,"127.0.0.1");
+const w=await wavEncode(new Float32Array([0,1,-1]),24000).arrayBuffer();assert.equal(w.byteLength,50);assert.equal(new DataView(w).getUint32(24,true),24000);
+const cfg={engine:"vieneu",ttsUrl:"https://api.vieneu.io",ttsModel:"vieneu-v4"};assert.notEqual(audioSignature(s[0],{voice:"a"},cfg),audioSignature(s[0],{voice:"b"},cfg));
+console.log("Core assertions passed.");
