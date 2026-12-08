@@ -1,4 +1,4 @@
-> **AI Truyện Studio — Chrome Extension (tiếng Việt)** · [Tải ZIP](https://github.com/xulytiengviet/aitruyen/archive/refs/heads/master.zip) · [Hướng dẫn cài đặt và API](chrome-extension/README.md)
+> **AI Truyện Studio v1.0.0 — Nền tảng sản xuất audiobook tiếng Việt** · [Tải ZIP](https://github.com/xulytiengviet/aitruyen/archive/refs/heads/master.zip) · [Hướng dẫn cài đặt và API](chrome-extension/README.md)
 
 <div align="center">
 

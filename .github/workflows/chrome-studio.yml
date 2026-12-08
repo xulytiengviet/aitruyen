@@ -1,0 +1,42 @@
+name: Chrome Studio checks
+on:
+  push:
+    paths:
+      - 'chrome-extension/**'
+      - '.github/workflows/chrome-studio.yml'
+  pull_request:
+    paths:
+      - 'chrome-extension/**'
+      - '.github/workflows/chrome-studio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Syntax and unit tests
+        working-directory: chrome-extension
+        run: |
+          node --input-type=module --check < studio.js
+          node --check background.js
+          node --check publishing.mjs
+          node test-core.mjs
+          node test-publishing.mjs
+          python -m json.tool manifest.json > /dev/null
+          python -m py_compile tools/audiobook.py index-gateway.py
+          python tools/audiobook.py --help
+      - name: Build installable ZIP
+        run: |
+          zip -r AI-Truyen-Studio-v1.0.0.zip chrome-extension LICENSE -x '*/__pycache__/*'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AI-Truyen-Studio-v1.0.0
+          path: AI-Truyen-Studio-v1.0.0.zip

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AI Truyện Studio",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Studio lồng tiếng truyện Việt, đa vai và cảm xúc, API do người dùng quản lý.",
   "action": {
     "default_title": "Mở AI Truyện Studio"
@@ -10,7 +10,8 @@
     "service_worker": "background.js"
   },
   "permissions": [
-    "storage"
+    "storage",
+    "unlimitedStorage"
   ],
   "host_permissions": [
     "https://api.deepseek.com/*",
@@ -23,5 +24,6 @@
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'none';"
-  }
+  },
+  "minimum_chrome_version": "120"
 }
