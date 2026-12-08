@@ -1,3 +1,5 @@
+> **AI Truyện Studio — Chrome Extension (tiếng Việt)** · [Tải ZIP](https://github.com/xulytiengviet/aitruyen/archive/refs/heads/master.zip) · [Hướng dẫn cài đặt và API](chrome-extension/README.md)
+
 <div align="center">
 
 # 音谷 - AI 多角色多情绪配音平台
