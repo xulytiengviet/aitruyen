@@ -3,7 +3,7 @@ export const narrator="Người dẫn chuyện";
 export const uid=()=>crypto.randomUUID();
 export function segmentText(text,max=420){
  const result=[];
- for(const line of text.replace(/\r\n/g,"\n").split("\n")){
+ for(const line of text.replace(/\r\n/g,"\n").split("\n").flatMap(line=>line.split(/([“][^”]+[”]|"[^"]+")|(?<=\s)(?=[—–]\s)/u).filter(x=>x!==undefined))){
   if(!line.trim())continue;
   const chars=Array.from(line.trim());
   while(chars.length){

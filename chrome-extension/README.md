@@ -12,7 +12,7 @@ Dashboard độc lập, Manifest V3, không npm build, không CDN, không tài k
 
 ## Dùng ngay
 
-- Truyện mẫu hoặc nhập TXT UTF-8, tách đoạn offline. Tách theo dòng và độ dài tối đa 420 ký tự Unicode, không phải bộ phân tích ngữ nghĩa hoàn chỉnh.
+- Truyện mẫu hoặc nhập TXT UTF-8, tách đoạn offline. Tách theo dòng, dấu ngoặc kép, dấu gạch thoại trong dòng và độ dài tối đa 420 ký tự Unicode, không phải bộ phân tích ngữ nghĩa hoàn chỉnh.
 - Mở Kết nối API. DeepSeek mặc định https://api.deepseek.com/chat/completions, model deepseek-flash; lấy khóa tại https://platform.deepseek.com/api_keys. Có thể đổi model. Lưu và cấp quyền host rồi kiểm tra.
 - VieNeu Cloud mặc định https://api.vieneu.io/api/v1/audio/speech, model vieneu-v4; nhập API key của chính bạn. Tài liệu https://docs.vieneu.io/vi/docs/cloud-api/openai-compatible/. Vai không có voice ID dùng giọng mặc định của server. Tải danh sách giọng và điền ID vào thư viện nhân vật.
 - AI phân vai dùng JSON Output, xử lý theo lô 18 đoạn, dùng tên vai đã biết; chỉ thay nhãn, không thay text. Mỗi đoạn được chỉnh tay: vai, lời, cảm xúc, cường độ, engine.

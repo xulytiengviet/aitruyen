@@ -86,7 +86,7 @@ async function synth(s){
 }
 async function queue(){
  if(active||busy)return;const c=chapter();if(!c.segments.length)throw Error("Chưa có đoạn thoại.");
- if(!navigator.onLine){status("Chưa có mạng. Hàng đợi đã lưu; nhấn tạo lại khi có mạng.");return;}
+ if(!navigator.onLine){status("Chưa có mạng. Hàng đợi đã lưu; tự tiếp tục nếu đã bật tùy chọn, hoặc nhấn tạo lại.");return;}
  active=true;paused=false;c.pending=true;await save();await render();
  try{for(const [i,s] of c.segments.entries()){if(paused)break;if(!navigator.onLine){status("Mất mạng, giữ tiến độ.");return;}if(await validAudio(s))continue;status("Đang tạo "+(i+1)+"/"+c.segments.length+" — "+s.role);await synth(s);await render();}if(!paused){c.pending=false;status("Đã hoàn tất audio chương.");}else status("Đã dừng hàng đợi.");}
  catch(e){if(navigator.onLine)c.pending=false;status("Tạm dừng: "+(e.name==="AbortError"?"đã hủy hoặc hết thời gian":e.message),true);}
